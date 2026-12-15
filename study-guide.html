@@ -66,8 +66,8 @@
 
   <div class="cols3">
     <div class="card good"><h3>Morning pass</h3><p>Pages 1-2: preprocessing, regression, metrics. Recite formulas once without looking.</p></div>
-    <div class="card good"><h3>Lunch pass</h3><p>Pages 3-4: models, eigenvalues, PCA, association rules. Work the miniature examples.</p></div>
-    <div class="card good"><h3>Late-afternoon pass</h3><p>Page 5: model selection, clustering, and rapid-fire self-test. Review only missed items afterward.</p></div>
+    <div class="card good"><h3>Lunch pass</h3><p>Pages 3-5: models, eigenvalues, PCA, association rules, and worked calculations.</p></div>
+    <div class="card good"><h3>Late-afternoon pass</h3><p>Page 6: model selection, clustering, and rapid-fire self-test. Review only missed items afterward.</p></div>
   </div>
 
   <h2>The 20 facts most likely to save points</h2>
@@ -271,6 +271,154 @@ Lift(A -> B) = .375/.25 = 1.5</div>
   <div class="footer"><span>Quick Review - Page 4</span><span>Professor-emphasized calculations</span></div>
 </section>
 
+
+<section class="page">
+  <div class="topbar"><h1>Worked calculations: trees, weights, and PCA scores</h1><div class="subtitle"><span class="tag">STEP BY STEP</span> Follow the arithmetic in order, then redo each example without looking.</div></div>
+
+  <h2>1. Standard-deviation reduction for a regression-tree split</h2>
+  <div class="card priority">
+    <p><b>Goal:</b> choose the split with the largest reduction. Calculate the parent standard deviation, then subtract the weighted standard deviation of the children.</p>
+    <div class="mathblock">SDR = SD(parent) - [(n_left/n)SD(left) + (n_right/n)SD(right)]</div>
+  </div>
+  <div class="cols2">
+    <div class="card">
+      <h3>Parent node</h3>
+      <p>Targets: <span class="formula">[2, 4, 6, 10, 12, 14]</span></p>
+      <div class="mathblock">Mean = (2+4+6+10+12+14)/6 = 8
+
+Squared deviations:
+(2-8)^2  = 36
+(4-8)^2  = 16
+(6-8)^2  = 4
+(10-8)^2 = 4
+(12-8)^2 = 16
+(14-8)^2 = 36
+Sum = 112
+
+SD(parent) = sqrt(112/6)
+           = sqrt(18.667)
+           = 4.320</div>
+    </div>
+    <div class="card">
+      <h3>Candidate split</h3>
+      <p>Left: <span class="formula">[2, 4, 6]</span>; right: <span class="formula">[10, 12, 14]</span>.</p>
+      <div class="mathblock">Left mean = 4
+SD(left) = sqrt((4+0+4)/3)
+         = sqrt(8/3) = 1.633
+
+Right mean = 12
+SD(right) = sqrt((4+0+4)/3)
+          = 1.633
+
+Weighted child SD
+= (3/6)(1.633) + (3/6)(1.633)
+= 1.633
+
+SDR = 4.320 - 1.633 = 2.687</div>
+    </div>
+  </div>
+  <div class="card trap"><p><b>Exam trap:</b> weight each child by its share of the rows. Do not simply add the child standard deviations. The tree selects the candidate split with the <b>largest positive SDR</b>.</p></div>
+
+  <h2>2. Calculate weights with the normal equation</h2>
+  <div class="card priority">
+    <div class="mathblock">w = (X^T X)^(-1) X^T y</div>
+    <p>The first column of X is all ones so the model can learn an intercept. This example should recover <span class="formula">y_hat = 1 + x</span>.</p>
+  </div>
+  <div class="cols2">
+    <div class="card">
+      <h3>A - Build X and y</h3>
+      <div class="mathblock">x = [1, 2, 3]
+y = [2, 3, 4]
+
+    [1  1]
+X = [1  2]
+    [1  3]
+
+    [2]
+y = [3]
+    [4]</div>
+      <h3>B - Calculate X^T X</h3>
+      <div class="mathblock">X^T = [1 1 1]
+      [1 2 3]
+
+X^T X = [3   6]
+          [6  14]</div>
+    </div>
+    <div class="card">
+      <h3>C - Invert X^T X</h3>
+      <div class="mathblock">For [a b; c d],
+inverse = 1/(ad-bc) [d -b; -c a]
+
+determinant = (3)(14) - (6)(6) = 6
+
+(X^T X)^(-1)
+= (1/6)[14 -6]
+       [-6  3]</div>
+      <h3>D - Calculate X^T y</h3>
+      <div class="mathblock">X^T y = [1(2)+1(3)+1(4)]
+          [1(2)+2(3)+3(4)]
+
+        = [ 9]
+          [20]</div>
+    </div>
+  </div>
+  <div class="card good">
+    <h3>E - Multiply to obtain the weights</h3>
+    <div class="mathblock">w = (1/6)[14 -6] [ 9]
+           [-6  3] [20]
+
+w0 = (1/6)[14(9) - 6(20)]
+   = (1/6)(126 - 120) = 1
+
+w1 = (1/6)[-6(9) + 3(20)]
+   = (1/6)(-54 + 60) = 1
+
+w = [1, 1]^T
+y_hat = w0 + w1*x = 1 + x</div>
+    <p><b>Dimension check:</b> X has two columns, including the intercept column, so the answer contains two weights.</p>
+  </div>
+
+  <h2>3. From the eigenvalue equation to PCA component values</h2>
+  <div class="cols2">
+    <div class="card priority">
+      <h3>Find the eigenvector</h3>
+      <p>For <span class="formula">A = [[5,2],[2,2]]</span> and eigenvalue <span class="formula">lambda = 6</span>:</p>
+      <div class="mathblock">(A - 6I)v = 0
+
+[-1  2][x1] = [0]
+[ 2 -4][x2]   [0]
+
+First row: -x1 + 2x2 = 0
+Therefore: x1 = 2x2
+
+Choose the free value x2 = 1
+Then x1 = 2
+
+Eigenvector v1 = [2, 1]^T</div>
+      <p>Any nonzero multiple, such as [4,2], points in the same direction and is also valid.</p>
+    </div>
+    <div class="card">
+      <h3>Normalize into loadings</h3>
+      <div class="mathblock">Length of [2,1]
+= sqrt(2^2 + 1^2)
+= sqrt(5)
+
+PC1 loadings
+= [2/sqrt(5), 1/sqrt(5)]
+= [0.894, 0.447]</div>
+      <p>Feature 1 contributes 0.894 to PC1; feature 2 contributes 0.447.</p>
+      <h3>Calculate one component score</h3>
+      <div class="mathblock">Centered row z = [3, 1]
+
+PC1 score = z dot PC1
+= 3(0.894) + 1(0.447)
+= 3.129</div>
+    </div>
+  </div>
+  <div class="card trap"><p><b>Keep them separate:</b> the <b>eigenvalue</b> is variance captured; the <b>eigenvector/loadings</b> are the direction; the <b>component score</b> is one transformed observation, calculated with a dot product.</p></div>
+  <div class="footer"><span>Quick Review - Page 5</span><span>Worked calculations</span></div>
+</section>
+
 <section class="page">
   <div class="topbar"><h1>Model selection, clustering, and final check</h1><div class="subtitle">Finish with active recall. Do not reread everything if you can already answer it.</div></div>
 
@@ -352,7 +500,7 @@ Lift(A -> B) = .375/.25 = 1.5</div>
       <li>Remember the leakage rule: every learned preprocessing statistic comes only from training data.</li>
     </ol>
   </div>
-  <div class="footer"><span>Quick Review - Page 5</span><span>Final active recall</span></div>
+  <div class="footer"><span>Quick Review - Page 6</span><span>Final active recall</span></div>
 </section>
 
 </body>
