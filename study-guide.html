@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEIS 763 Final Quick Review</title>
+<style>
+  @page { size: Letter; margin: 0.42in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 9.25pt; line-height: 1.24; color: #172033; background: #fff; }
+  .page { min-height: 10.16in; break-after: page; page-break-after: always; position: relative; padding-bottom: 0.22in; }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  h1 { margin: 0; font-size: 21pt; line-height: 1.05; color: #10233f; }
+  h2 { margin: 10px 0 5px; font-size: 13.5pt; color: #10233f; border-bottom: 2px solid #e46d2f; padding-bottom: 2px; }
+  h3 { margin: 7px 0 3px; font-size: 10.5pt; color: #193d63; }
+  p { margin: 3px 0; }
+  ul, ol { margin: 3px 0 5px 18px; padding: 0; }
+  li { margin: 1px 0; }
+  .topbar { border-left: 7px solid #e46d2f; padding: 7px 10px; background: #eef3f8; margin-bottom: 7px; }
+  .subtitle { margin-top: 4px; color: #46566a; font-size: 9.5pt; }
+  .tag { display: inline-block; background: #e46d2f; color: white; font-weight: bold; padding: 2px 6px; border-radius: 3px; font-size: 8pt; margin-right: 4px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+  .card { border: 1px solid #cdd6df; border-radius: 5px; padding: 6px 7px; background: #fff; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .priority { background: #fff6e9; border-color: #e9ad67; }
+  .trap { background: #fff1f0; border-color: #e1a3a0; }
+  .good { background: #eef8f1; border-color: #9bc9a8; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 7px; font-size: 8.55pt; break-inside: avoid; }
+  th { background: #193d63; color: white; text-align: left; padding: 4px 5px; border: 1px solid #193d63; }
+  td { vertical-align: top; padding: 4px 5px; border: 1px solid #ccd4dc; }
+  tr:nth-child(even) td { background: #f5f7f9; }
+  .formula { font-family: "Courier New", monospace; background: #f2f5f8; padding: 2px 4px; border-radius: 3px; white-space: nowrap; }
+  .mathblock { font-family: "Courier New", monospace; background: #f2f5f8; border-left: 4px solid #e46d2f; padding: 5px 7px; margin: 4px 0; white-space: pre-wrap; }
+  .small { font-size: 8.15pt; color: #3f4d5e; }
+  .tiny { font-size: 7.5pt; color: #566273; }
+  .strong { font-weight: bold; color: #10233f; }
+  .check { color: #1d6d3a; font-weight: bold; }
+  .warn { color: #a13b2e; font-weight: bold; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid #ccd4dc; padding-top: 3px; font-size: 7.5pt; color: #617083; display: flex; justify-content: space-between; }
+
+  .site-nav { max-width: 1000px; margin: 0 auto 12px; text-align: center; font: 600 14px/1.4 Arial, sans-serif; }
+  .site-nav a { color: #17576b; margin: 0 10px; }
+  .site-nav strong { color: #10233f; margin: 0 10px; }
+  @media screen {
+    body { background: #e9eeeb; padding: 18px; }
+    .page { max-width: 1000px; min-height: auto; margin: 0 auto 18px; padding: 28px 32px 42px; background: #fff; box-shadow: 0 2px 10px rgba(16,35,63,.10); break-after: auto; page-break-after: auto; }
+    .footer { left: 32px; right: 32px; bottom: 12px; }
+  }
+  @media screen and (max-width: 700px) {
+    body { padding: 0; font-size: 10pt; }
+    .site-nav { padding: 12px 4px 0; }
+    .page { margin: 0 0 12px; padding: 20px 14px 38px; box-shadow: none; }
+    .cols2, .cols3 { grid-template-columns: 1fr; }
+    table { font-size: 8pt; display: block; overflow-x: auto; }
+    .footer { left: 14px; right: 14px; }
+  }
+</style>
+</head>
+<body>\n<nav class="site-nav"><a href="./">Latest</a><a href="archive.html">Archive</a><strong>Study Guide</strong></nav>
+
+<section class="page">
+  <div class="topbar">
+    <h1>SEIS 763 Final Quick Review</h1>
+    <div class="subtitle">Use this in 5-minute passes at work. Cover the answer column, say the answer aloud, then check yourself.</div>
+  </div>
+
+  <div class="cols3">
+    <div class="card good"><h3>Morning pass</h3><p>Pages 1-2: preprocessing, regression, metrics. Recite formulas once without looking.</p></div>
+    <div class="card good"><h3>Lunch pass</h3><p>Pages 3-4: models, eigenvalues, PCA, association rules. Work the miniature examples.</p></div>
+    <div class="card good"><h3>Late-afternoon pass</h3><p>Page 5: model selection, clustering, and rapid-fire self-test. Review only missed items afterward.</p></div>
+  </div>
+
+  <h2>The 20 facts most likely to save points</h2>
+  <table>
+    <tr><th style="width:42%">Prompt</th><th>Answer to recall</th></tr>
+    <tr><td>How do you scale test data?</td><td>Fit mean and standard deviation on <b>training data only</b>; use them to transform both train and test.</td></tr>
+    <tr><td>What happens inside each CV fold?</td><td>Fit preprocessing and the model on that fold's training portion; only transform and score the validation portion.</td></tr>
+    <tr><td>Why one-hot encode nominal categories?</td><td>Numbers such as 1, 2, 3 would falsely imply ranking and distance.</td></tr>
+    <tr><td>Why use a fixed random seed?</td><td>Reproducibility: the same randomized split or model behavior can be recreated.</td></tr>
+    <tr><td>Why can the normal equation be expensive?</td><td>Computing the inverse of <span class="formula">X^T X</span> grows rapidly with the number of features.</td></tr>
+    <tr><td>Gradient-descent update?</td><td><span class="formula">w_new = w_old - alpha * gradient</span>. Negative gradient increases the weight; positive gradient decreases it.</td></tr>
+    <tr><td>Ridge versus Lasso?</td><td>Ridge: squared coefficients, usually shrinks but not to zero. Lasso: absolute coefficients, can set coefficients to zero.</td></tr>
+    <tr><td>Regression-tree leaf prediction?</td><td>The mean target value of the <b>training observations in that leaf</b>.</td></tr>
+    <tr><td>Bagging versus boosting?</td><td>Bagging: independent/parallel, bootstrap samples, reduces variance. Boosting: sequential, corrects errors/residuals, reduces bias.</td></tr>
+    <tr><td>What makes a random forest special?</td><td>Bootstrap rows plus a random subset of features considered at each split, reducing correlation among trees.</td></tr>
+    <tr><td>Lower classification threshold?</td><td>More predicted positives; recall rises, false negatives fall, false positives rise, precision often falls.</td></tr>
+    <tr><td>KNN effect of larger k?</td><td>Smoother, less complex boundary; more bias and less variance. Scale first because KNN uses distances.</td></tr>
+    <tr><td>SVM C?</td><td>Large C: violations expensive, narrower margin. Small C: violations cheaper, wider margin.</td></tr>
+    <tr><td>SVM RBF gamma?</td><td>Large gamma: narrow/local influence and complex boundary. Small gamma: broad influence and smoother boundary.</td></tr>
+    <tr><td>Why is Naive Bayes naive?</td><td>It assumes features are conditionally independent given the class.</td></tr>
+    <tr><td>SMOTE versus ADASYN?</td><td>Both interpolate between minority neighbors; ADASYN creates more points around difficult boundary observations.</td></tr>
+    <tr><td>PCA versus LDA?</td><td>PCA: unsupervised, maximum variance. LDA: supervised, maximum class separability.</td></tr>
+    <tr><td>Maximum LDA components?</td><td><span class="formula">min(d, c - 1)</span>, where d is features and c is classes.</td></tr>
+    <tr><td>Test-set rule?</td><td>Use CV on training data for selection; touch the final test set once for an unbiased estimate.</td></tr>
+    <tr><td>Lift interpretation?</td><td>Lift 1 = no association; above 1 = positive association; below 1 = negative association.</td></tr>
+  </table>
+  <div class="footer"><span>Quick Review - Page 1</span><span>High-priority recall</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><h1>Formulas and exam traps</h1><div class="subtitle">Memorize what each denominator represents. Most errors come from using the wrong comparison group.</div></div>
+
+  <h2>Regression and gradient descent</h2>
+  <div class="cols2">
+    <div class="card">
+      <h3>Core formulas</h3>
+      <div class="mathblock">Residual = y - y_hat
+MSE = sum((y - y_hat)^2) / n
+w_new = w_old - alpha * gradient
+Normal equation: w = (X^T X)^(-1) X^T y</div>
+      <p><b>Mini-example:</b> squared errors 1, 1, 1, 4 give MSE = 7/4 = 1.75.</p>
+    </div>
+    <div class="card trap">
+      <h3>Traps</h3>
+      <ul>
+        <li>Gradient descent for linear-regression MSE has a convex loss; local minima are not the concern.</li>
+        <li>The learning rate controls step size. Too large can overshoot; too small converges slowly.</li>
+        <li>Regularization is fitted using training data. Increasing alpha shrinks coefficients more; excessive alpha underfits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Confusion-matrix formulas</h2>
+  <table>
+    <tr><th>Metric</th><th>Formula</th><th>Plain-language question</th></tr>
+    <tr><td>Accuracy</td><td><span class="formula">(TP + TN) / Total</span></td><td>How many predictions were correct overall?</td></tr>
+    <tr><td>Precision</td><td><span class="formula">TP / (TP + FP)</span></td><td>Of predicted positives, how many were truly positive?</td></tr>
+    <tr><td>Recall</td><td><span class="formula">TP / (TP + FN)</span></td><td>Of actual positives, how many did we catch?</td></tr>
+    <tr><td>Specificity</td><td><span class="formula">TN / (TN + FP)</span></td><td>Of actual negatives, how many did we correctly reject?</td></tr>
+    <tr><td>False-positive rate</td><td><span class="formula">FP / (FP + TN)</span></td><td>Of actual negatives, how many did we incorrectly flag? Also: 1 - specificity.</td></tr>
+    <tr><td>F1</td><td><span class="formula">2PR / (P + R)</span></td><td>What is the harmonic balance of precision and recall?</td></tr>
+  </table>
+
+  <div class="cols2">
+    <div class="card priority">
+      <h3>Which metric matters?</h3>
+      <ul>
+        <li><b>False negatives costly:</b> prioritize recall. Example: phishing or disease detection.</li>
+        <li><b>False positives costly:</b> prioritize precision or specificity.</li>
+        <li><b>Imbalanced classes:</b> accuracy can hide total failure on the minority class.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Class weights</h3>
+      <p>Class weights make errors on the minority class more costly in the training loss. They do <b>not</b> create synthetic observations.</p>
+      <p><b>Synthetic-data danger:</b> SMOTE/ADASYN can reinforce noise, increase class overlap, or create unrealistic observations.</p>
+    </div>
+  </div>
+
+  <h2>Preprocessing order</h2>
+  <div class="mathblock">1. Split into training and final test data.
+2. Fit imputer, encoder, and scaler on training data only.
+3. Transform test data using those fitted training transformations.
+4. During CV, put preprocessing inside a pipeline so it is refitted inside every fold.
+5. Select hyperparameters using mean CV score; evaluate once on the untouched test set.</div>
+
+  <div class="card trap">
+    <h3>Common leakage statements</h3>
+    <p><span class="warn">Wrong:</span> "Scale everything and then split." <span class="check">Right:</span> split first; training data determines scaling.</p>
+    <p><span class="warn">Wrong:</span> "Fit the scaler on the validation fold." <span class="check">Right:</span> fit on the fold's training portion, then transform validation.</p>
+    <p><span class="warn">Wrong:</span> "Try models repeatedly on test and report the best." <span class="check">Right:</span> model selection occurs within training/CV.</p>
+  </div>
+  <div class="footer"><span>Quick Review - Page 2</span><span>Formulas and leakage</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><h1>Model map</h1><div class="subtitle">Know the mechanism, the key hyperparameter, and the usual failure mode.</div></div>
+
+  <table>
+    <tr><th style="width:18%">Method</th><th style="width:31%">What it does</th><th style="width:25%">Key control</th><th>Remember</th></tr>
+    <tr><td>Linear regression</td><td>Fits coefficients to minimize squared error.</td><td>Learning rate for GD; alpha for regularization.</td><td>Normal equation is exact but matrix inversion is costly with many features.</td></tr>
+    <tr><td>Decision-tree regression</td><td>Recursively chooses splits that maximize standard-deviation reduction or reduce error.</td><td>Depth, minimum samples per split/leaf.</td><td>Leaf predicts mean of training targets in that leaf; deep trees overfit.</td></tr>
+    <tr><td>Logistic regression</td><td>Uses sigmoid to convert a linear score into a probability.</td><td>Classification threshold; regularization.</td><td>Despite the name, it is a classifier.</td></tr>
+    <tr><td>KNN</td><td>Finds nearest training observations and lets them vote.</td><td>k and distance metric.</td><td>Cheap training, expensive prediction; scaling is essential.</td></tr>
+    <tr><td>Linear SVM</td><td>Finds the maximum-margin separating hyperplane.</td><td>C.</td><td>Support vectors determine the boundary.</td></tr>
+    <tr><td>RBF SVM</td><td>Creates a nonlinear boundary through kernel similarities.</td><td>C and gamma.</td><td>Large gamma can create a highly local, overfit boundary.</td></tr>
+    <tr><td>Gaussian Naive Bayes</td><td>Combines class priors and feature likelihoods.</td><td>Distribution estimates by class.</td><td>Numerical features are modeled as Gaussian within each class.</td></tr>
+    <tr><td>Bagging</td><td>Trains independent models on bootstrap samples.</td><td>Number/complexity of learners.</td><td>Vote for classification, average for regression; reduces variance.</td></tr>
+    <tr><td>Random forest</td><td>Bagged trees plus random feature selection at each split.</td><td>Number of trees, max depth, max features.</td><td>Feature randomness decorrelates trees.</td></tr>
+    <tr><td>Boosting</td><td>Sequentially adds weak learners that address previous errors.</td><td>Number of learners, learning rate, depth.</td><td>Primarily reduces bias; excessive boosting can overfit.</td></tr>
+    <tr><td>PCA</td><td>Projects features onto orthogonal directions of maximum variance.</td><td>Number of components or variance threshold.</td><td>Unsupervised and label-blind.</td></tr>
+    <tr><td>LDA</td><td>Projects features to maximize class separation.</td><td>At most min(d, c - 1) components.</td><td>Supervised and needs labels.</td></tr>
+    <tr><td>Kernel PCA</td><td>Performs PCA in an implicit nonlinear feature space.</td><td>Kernel and kernel parameters.</td><td>Unsupervised transformation, not a classifier.</td></tr>
+    <tr><td>K-means</td><td>Alternates nearest-centroid assignments and centroid means.</td><td>k, initialization, scaling.</td><td>Unsupervised; cluster evaluation is partly subjective.</td></tr>
+  </table>
+
+  <h2>Ensemble comparison</h2>
+  <table>
+    <tr><th>Feature</th><th>Bagging</th><th>Random forest</th><th>Boosting</th></tr>
+    <tr><td>Training order</td><td>Independent/parallel</td><td>Independent/parallel</td><td>Sequential</td></tr>
+    <tr><td>Rows</td><td>Bootstrap samples</td><td>Bootstrap samples</td><td>Reweighted observations or residual correction</td></tr>
+    <tr><td>Features</td><td>Typically all available features</td><td>Random subset considered at each split</td><td>Depends on learner</td></tr>
+    <tr><td>Main effect</td><td>Reduce variance</td><td>Reduce variance with less-correlated trees</td><td>Reduce bias</td></tr>
+  </table>
+
+  <div class="cols2">
+    <div class="card trap"><h3>Tree trap</h3><p>A random forest is generally less prone to overfitting than a single deep decision tree. It does not combine trees into one tree; it combines their predictions.</p></div>
+    <div class="card trap"><h3>Naive Bayes trap</h3><p>It does not make features uncorrelated. It <b>assumes conditional independence</b> and multiplies likelihoods with the prior.</p></div>
+  </div>
+  <div class="footer"><span>Quick Review - Page 3</span><span>Algorithms and ensembles</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><h1>Take-home calculations</h1><div class="subtitle"><span class="tag">HIGH PRIORITY</span> Work these once at lunch and once before leaving work.</div></div>
+
+  <h2>1. Eigenvalues, eigenvectors, and PC1</h2>
+  <div class="cols2">
+    <div class="card priority">
+      <h3>Example</h3>
+      <div class="mathblock">A = [[5, 2],
+     [2, 2]]
+
+A - lambda I = [[5-lambda, 2],
+                [2, 2-lambda]]
+
+det(A-lambda I)
+= (5-lambda)(2-lambda) - 4
+= lambda^2 - 7lambda + 6
+= (lambda-6)(lambda-1)</div>
+      <p><b>Eigenvalues:</b> 6 and 1.</p>
+    </div>
+    <div class="card">
+      <h3>Eigenvectors</h3>
+      <p>For <b>lambda = 6</b>:</p>
+      <div class="mathblock">[[-1, 2], [2, -4]] [x, y]^T = 0
+-x + 2y = 0  ->  x = 2y
+Choose y=1: v1 = [2, 1]^T</div>
+      <p>For <b>lambda = 1</b>: <span class="formula">4x + 2y = 0</span>, so choose <span class="formula">v2 = [1, -2]^T</span>.</p>
+      <p><b>PC1</b> uses <span class="formula">[2, 1]^T</span> because eigenvalue 6 is largest.</p>
+    </div>
+  </div>
+  <div class="card good">
+    <p><b>Explained variance:</b> total = 6 + 1 = 7. PC1 = 6/7 = 85.7%; PC2 = 1/7 = 14.3%. One component retains at least 80%.</p>
+    <p><b>Sign check:</b> covariance matrices cannot have negative eigenvalues. If you get negative values here, recheck expansion and signs.</p>
+  </div>
+
+  <h2>2. Support, confidence, and lift</h2>
+  <div class="cols2">
+    <div class="card priority">
+      <div class="mathblock">N = 200
+count(A) = 80
+count(B) = 50
+count(A and B) = 30
+
+Support(A) = 80/200 = .40
+Support(B) = 50/200 = .25
+Support(A,B) = 30/200 = .15</div>
+    </div>
+    <div class="card">
+      <div class="mathblock">Confidence(A -> B) = 30/80 = .375
+Confidence(B -> A) = 30/50 = .60
+
+Lift(A -> B) = .375/.25 = 1.5</div>
+      <p><b>Interpretation:</b> B is 1.5 times as likely when A occurs, or 50% more likely.</p>
+    </div>
+  </div>
+  <div class="card trap">
+    <p><b>Direction trap:</b> confidence is directional because the denominator changes. Lift is symmetric because it equals <span class="formula">Support(A,B)/(Support(A)Support(B))</span>.</p>
+    <p><b>Apriori:</b> if an itemset is infrequent, every superset containing it is also infrequent.</p>
+  </div>
+
+  <h2>3. PCA and LDA in one glance</h2>
+  <table>
+    <tr><th></th><th>PCA</th><th>LDA</th><th>Kernel PCA</th></tr>
+    <tr><td>Supervision</td><td>Unsupervised</td><td>Supervised</td><td>Unsupervised</td></tr>
+    <tr><td>Uses labels?</td><td>No</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Goal</td><td>Maximum variance</td><td>Maximum class separability</td><td>Maximum variance after nonlinear kernel mapping</td></tr>
+    <tr><td>Component limit</td><td>Up to d</td><td>At most min(d, c - 1)</td><td>Chosen based on transformed space</td></tr>
+    <tr><td>Classifier?</td><td>No</td><td>No - transformation may support classification</td><td>No</td></tr>
+  </table>
+  <div class="footer"><span>Quick Review - Page 4</span><span>Professor-emphasized calculations</span></div>
+</section>
+
+<section class="page">
+  <div class="topbar"><h1>Model selection, clustering, and final check</h1><div class="subtitle">Finish with active recall. Do not reread everything if you can already answer it.</div></div>
+
+  <h2>Cross-validation and GridSearchCV</h2>
+  <div class="cols2">
+    <div class="card">
+      <h3>Correct flow</h3>
+      <ol>
+        <li>Hold out the final test set.</li>
+        <li>Build a pipeline containing preprocessing and model.</li>
+        <li>Run CV/GridSearchCV only on training data.</li>
+        <li>Select by mean validation metric, such as F1.</li>
+        <li>Refit the selected pipeline on all training data.</li>
+        <li>Evaluate once on the final test set.</li>
+      </ol>
+    </div>
+    <div class="card priority">
+      <h3>Five-fold example</h3>
+      <p>With 300 training rows:</p>
+      <ul>
+        <li>60 validation rows per fold</li>
+        <li>240 training rows per fold</li>
+        <li>Each row validates once and trains four times</li>
+        <li>Scaler fits on the 240 training rows each time</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>K-means and silhouette</h2>
+  <div class="cols2">
+    <div class="card">
+      <h3>K-means loop</h3>
+      <ol>
+        <li>Initialize k centroids.</li>
+        <li>Assign every point to its nearest centroid.</li>
+        <li>Replace each centroid with the mean of its assigned points.</li>
+        <li>Repeat until assignments or centroids stop changing.</li>
+      </ol>
+      <p><b>SSE/inertia:</b> sum of squared distances from points to assigned centroids. It cannot increase as k rises.</p>
+      <p><b>Elbow:</b> choose where another cluster produces only a small additional SSE reduction.</p>
+    </div>
+    <div class="card">
+      <h3>Silhouette</h3>
+      <p>For each point:</p>
+      <ul>
+        <li><b>a:</b> average distance to points in its own cluster</li>
+        <li><b>b:</b> average distance to points in the nearest other cluster</li>
+      </ul>
+      <div class="mathblock">s = (b - a) / max(a, b)</div>
+      <p>Near 1: well separated. Near 0: boundary. Near -1: likely wrong cluster.</p>
+      <p class="small">The best k can depend on business use, not only a mathematical score.</p>
+    </div>
+  </div>
+
+  <h2>Rapid-fire final self-test</h2>
+  <table>
+    <tr><th style="width:53%">Ask yourself</th><th>Answer</th></tr>
+    <tr><td>False negatives are costly. Precision or recall?</td><td>Recall.</td></tr>
+    <tr><td>False-positive rate denominator?</td><td>All actual negatives: FP + TN.</td></tr>
+    <tr><td>Regression-tree leaf uses training or test targets?</td><td>Training targets in that leaf.</td></tr>
+    <tr><td>Large SVM C?</td><td>Violations expensive; narrower margin.</td></tr>
+    <tr><td>Large RBF gamma?</td><td>Narrow influence; complex boundary.</td></tr>
+    <tr><td>Random forest features?</td><td>Random subset considered at each split.</td></tr>
+    <tr><td>Naive Bayes assumption?</td><td>Conditional independence given class.</td></tr>
+    <tr><td>PCA's first component?</td><td>Eigenvector with largest eigenvalue.</td></tr>
+    <tr><td>LDA with 10 features and 3 classes?</td><td>At most min(10, 2) = 2 components.</td></tr>
+    <tr><td>Lift = 0.96?</td><td>Very weak negative association; almost independent.</td></tr>
+    <tr><td>Fit scaler on validation fold?</td><td>No. Fit on fold's training portion.</td></tr>
+    <tr><td>Test set during tuning?</td><td>Untouched.</td></tr>
+  </table>
+
+  <div class="card good">
+    <h3>Last 10 minutes before the test</h3>
+    <ol>
+      <li>Write the six confusion-matrix formulas from memory.</li>
+      <li>Write support, confidence, and lift from memory.</li>
+      <li>Do one 2x2 eigenvalue factorization and identify PC1.</li>
+      <li>Recite PCA versus LDA and bagging versus boosting.</li>
+      <li>Remember the leakage rule: every learned preprocessing statistic comes only from training data.</li>
+    </ol>
+  </div>
+  <div class="footer"><span>Quick Review - Page 5</span><span>Final active recall</span></div>
+</section>
+
+</body>
+</html>
